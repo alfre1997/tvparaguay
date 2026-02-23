@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Live Paraguay - Completo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <style>
+        :root { --accent: #ff0000; --bg: #000; --card: #151515; }
+        body { background-color: var(--bg); color: white; font-family: Arial, sans-serif; margin: 0; height: 100vh; display: flex; overflow: hidden; }
+
+        /* --- SIDEBAR --- */
+        #sidebar { width: 320px; background-color: #0a0a0a; border-right: 2px solid #222; display: flex; flex-direction: column; }
+        #channel-list { overflow-y: auto; flex-grow: 1; padding: 10px; }
+        .channel-item { padding: 12px; cursor: pointer; border-radius: 5px; margin-bottom: 5px; outline: none; border: 1px solid transparent; font-size: 13px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* --- GRID PRINCIPAL --- */
+        #main-content { flex-grow: 1; overflow-y: auto; padding: 20px; background: radial-gradient(circle at top, #111, #000); }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 15px; padding-bottom: 50px; }
+        .card-tv { background-color: var(--card); border: 1px solid #333; border-radius: 10px; padding: 15px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 140px; outline: none; transition: 0.2s; }
+        .card-tv img { max-height: 60px; max-width: 80%; margin-bottom: 10px; object-fit: contain; pointer-events: none; }
+        .card-tv span { font-size: 11px; font-weight: bold; text-align: center; pointer-events: none; }
+
+        /* --- FOCUS SMART TV --- */
+        .channel-item:focus, .card-tv:focus, #search-bar:focus {
+            background-color: var(--accent) !important;
+            border-color: #fff !important;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+            color: white !important;
+            z-index: 10;
+        }
+
+        #search-bar { background: #222; color: white; border: 1px solid #444; }
+        #player-container { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; }
+        video { width: 100%; height: 100%; }
+        .back-btn { position: absolute; top: 20px; left: 20px; z-index: 10000; }
+    </style>
+</head>
+<body>
+
+    <aside id="sidebar">
+        <div class="p-3">
+            <h6 class="text-secondary small mb-2">LISTADO COMPLETO (A-Z)</h6>
+            <input type="text" id="search-bar" class="form-control" placeholder="🔍 Buscar canal..." autocomplete="off">
+        </div>
+        <div id="channel-list">
+            <div class="text-center mt-5"><div class="spinner-border text-danger"></div></div>
+        </div>
+    </aside>
+
+    <main id="main-content">
+        <h1 class="h5 mb-4"><i class="bi bi-star-fill text-danger"></i> CANALES PRINCIPALES</h1>
+        <div class="grid-container" id="icon-grid">
+            <div class="card-tv" tabindex="0" onclick="openPage('https://futbolparaguayotv.github.io/futbolparaguayotv/3ventos.html')">
+                <img src="https://discovery-content-py.tigocloud.net/uploads/Frame_49_84a38f7e5e.png"><span>TIGO SPORT</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://futbolparaguayotv.github.io/futbolparaguayotv/3ventos2.html')">
+                <img src="https://discovery-content-py.tigocloud.net/uploads/Frame_49_84a38f7e5e.png" style="filter: hue-rotate(180deg);"><span>TIGO SPORT 2</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://www.desdepylabs.com/External/tvaccion/telefuturo')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/TelefuturoLogo2022.png"><span>TELEFUTURO</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://gentv.desdepylabs.com/External/tvaccion/gentv')">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjV3EkyMzkDOEzag41tRjz59O3pC0Nar7SabfXNxeXLRT_2OrtH8znisKfmH_aGwtfQKd-HdK_F8o6ZuDMQIC32KDwvI1xLg_ruUElRzQn5_-3rtKbjPgZJCYnurz8_22yWcKmkGctfQCCn/s513/GEN+en+vivo.jpg"><span>GEN</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://geo.dailymotion.com/player/x1at3a.html?video=k4nLYiNrBX8W5jDbSlM')">
+                <img src="https://tvinsur.com/wp-content/uploads/2023/12/Canal-Trece-Paraguay-en-vivo-Online.webp"><span>TRECE PY</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://stream.paraguaytv.gov.py/memfs/bbe36fed-9b49-4d1d-adaa-4bd6d1b2e386_output_0.m3u8')">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjQXi245YVRoKkW0BsRYVYHhaYq81bW4Qo4U5MT5sG9LxjZH3HOdb-e32Rnfq4Y6McRYnHGDVPPQ9M0_WzzGk2eWSpFCh3p3Lt_tHOqJbeyF85b61x_bxQK0KfGL_nOJPhbTgCoDKJkTmnJ/w700-h400-p-k-no-nu/Paraguay+TV+en+vivo.png"><span>PARAGUAY TV</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://d2qsan2ut81n2k.cloudfront.net/live/2e1f1b6a-9d03-4194-8559-2eabe61a1555/ts:abr.m3u8')">
+                <img src="https://tvinsur.com/wp-content/uploads/2023/12/SNT-Paraguay-en-vivo-Online.webp"><span>SNT</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://www.desdepylabs.com/External/tvaccion/npy')">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHqF5ttfQ-As7BtoTYABhGWWVGnZrYPz5_L5Ab-KJKkosd-os3v6qLE-5mCaC9pEJRMc7ZfzW_j0BcA45n2KGWH5D1ZinKpEPkrAIs1zrvwSJYzfmo0UihZsq0LAs0aUd3sMSGxNqoyWco/s1366/NPY+en+vivo.png"><span>NPY NOTICIAS</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://geo.dailymotion.com/player/x1apn6.html?video=k1mHLKycOlKgo3Db5GI')">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgfW3J9GRYfLNJmRY8xba_veN14bEXrBsX7FN8Yu1VAT-G1mW8c4KjesXoQe540738X4jlk07z7W3MeDw2TjvEjQrpGYrPX-wLmyU0Ogbwc0X1BXRBTd_4Q5PfMHC9UjVXsEvIWCpUgMMZo/s440/Unicanal+en+vivo.jpg"><span>UNICANAL</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://www.desdepylabs.com/External/tvaccion/latele')">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi64FmGWdI8ttE3TUfDlvlnLZlVRlKlfb-tUTO8Idqn4fLEqY_t_Vy3MTFZhWJdI6ENBysxzRYlZeXoANHoZpMe1Q-G8LIYsivIh9PupdN61W6U-weSmPmMM2Y2a36P5sNPm8vnCSgdPLnL/s250/La+Tele+en+vivo.jpg"><span>LA TELE</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://player.twitch.tv/?channel=mastvonline&parent=cableparatodos-nacionalespy-player.blogspot.com')">
+                <img src="https://masencarnacion.opentechla.com/themes/mas-encarnacion/assets/tv/images/favicon.png"><span>MAS TV</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://d2qsan2ut81n2k.cloudfront.net/live/48f53430-9014-4459-a048-6169dac14140/ts:abr.m3u8')">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg6lnz2CDRLLnpQuDEIbbdewTqtDKk9hzCf25mF-4aIqWTS1JksMcSA-C5j3LRkA1_GYXYNHgSGpxno4C62tgD57UmYQaWWdswOgu9qIMQjFBWwUjvsfIFgSb74f4JxOtTBqIFqFKvFtC-9/s1042/C9N+en+vivo.jpg"><span>C9N</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('http://159.203.148.226/live/farra.m3u8')">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgN7FqqPypJG1v2g7PRKV7m8sNlDlN5MAlMId6cYhnN0ebzP7eq9K16zWBm07OVh84XjvRE6-_JOZfhdWXLRIokKPqYYyIk5QgDjgX9XQxfjyjMWS60BF2PSZiZdl0vKt_8IP3V2xgCLQ8d/s900/Farra+Play+TV+en+vivo.jpg"><span>FARRA PLAY</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://gentv.desdepylabs.com/External/tvaccion/heitv')">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj_dN6ekk_faiIXpO1Y2uQgf6Wzc5fJpwf36BCup66P96MG0A6d_vV4ILpaqg-L3U5vaetHrNAKSRnueQiPdGy2BxCuZzAw_9hKrzsQqhzW64B4CFyOgmOY2dVof_Z3uB5epj8-s2iPPzdr/w700-h400-p-k-no-nu/Hei+en+vivo.jpg"><span>HEI</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="openPage('https://zn1tf.desdeparaguay.net/nandutitv/nandutitv_baja/chunklist_w991402185.m3u8')">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizUUhDSGutrRSwXN4h3sTaf50yV2NYY8F4DtSwCt-xCnS8mVCgFQ8XNvgNEAXyblsiWt3nki1dNSvFMdUs4KFDPtxSqS5q6FnmoRIWqigtsGUskbfCXyXg81uRQbnLAkazpnGjpmFAJdSW/s640/%25C3%2591anduti+TV+en+vivo.png"><span>ÑANDUTI TV</span>
+            </div>
+            <div class="card-tv" tabindex="0" onclick="playDash('https://cdn.jwplayer.com/live/broadcast/aide2636.mpd')">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjkUPqtzL9tm0weAroMA3d690z-aGPedrLlNGDDVclqwQ2lpiOua-15lhunFQ9ykbCC0KAnf2mYH6Ogp9MoWoNNYGlqClbegTamL3Y30Xq7UR5-z5xBwybm6lm5QCuFW7OQGwwfI7dXHBNp/s900/ABC+TV+en+vivo.jpg"><span>ABC TV</span>
+            </div>
+        </div>
+    </main>
+
+    <div id="player-container">
+        <button class="btn btn-light back-btn" onclick="closePlayer()">VOLVER</button>
+        <video id="videoPlayer" controls autoplay></video>
+    </div>
+
+    <script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
+    <script>
+        let allChannels = [];
+        const channelListEl = document.getElementById('channel-list');
+        const searchInput = document.getElementById('search-bar');
+
+        const misCanalesManuales = [
+            { name: "ESPN", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/278765.m3u8" },
+            { name: "ESPN PREMIUM", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/283887.m3u8" },
+            { name: "TN (TODO NOTICIAS)", url: "http://xcm.budtv-ultra.com:9000/budtv/websline/eWmWuCeW3j9F/278775.m3u8" },
+            { name: "ATV", url: "https://www.dailymotion.com/embed/video/x84eirw?autoplay=1" },
+            { name: "CANAL 6", url: "https://mdstrm.com/live-stream-playlist/5f2d9d6ff17144074bd8a284.m3u8" },
+            { name: "CRONICA DTV", url: "https://g3.vxral-slo.transport.edge-access.net/a14/ngrp:cronicatv_video1-100044_all/Playlist.m3u8?sense=true" },
+            { name: "ECUAVISA (V)", url: "https://jireh-3-hls-video-us-isp.dps.live/hls-video/c54ac2799874375c81c1672abb700870537c5223/ecuavisa/ecuavisa.smil/ecuavisa/livestream0/chunks.m3u8" },
+            { name: "COMEDIA", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/278848.m3u8" },
+            { name: "FUTURAMA", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/279008.m3u8" },
+            { name: "FOX SPORT", url: "http://xcm.budtv-ultra.com:9000/budtv/websline/eWmWuCeW3j9F/278766.m3u8" },
+            { name: "TDP", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/278856.m3u8" },
+            { name: "DEPORTES M+", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/278862.m3u8" },
+            { name: "PLANETA TV", url: "https://tls-cl.cdnz.cl/planetatv/live/playlist.m3u8" },
+            { name: "DISCOVERY KIDS", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/278536.m3u8" },
+            { name: "VENUS", url: "https://tigocloud.desdeparaguay.net/venusmedia/venusmedia/playlist.m3u8?k=0adc8b97a6996b5313639d3befd34a2022f8ed9461f5977f37ce9279e48ebcab&exp=1749137285" },
+            { name: "RCG MAS", url: "https://video1.getstreamhosting.com:1936/8172/8172/playlist.m3u8" },
+            { name: "ESPN 7", url: "http://xcm.budtv-ultra.com:9000/budtv/websline/eWmWuCeW3j9F/278567.m3u8" },
+            { name: "CANAL 1", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/279385.m3u8" },
+            { name: "EXTREMA", url: "http://livestreamcdn.net:1935/ExtremaTV/ExtremaTV/playlist.m3u8" },
+            { name: "RCN TV MAS", url: "https://rcntv-rcnmas-1-us.roku.wurl.tv/playlist.m3u8" },
+            { name: "A3 SERIES LNT", url: "https://ats-edge-inde-8.live.clarovtrcdn.vtrplay.com/a3serieshdchi/vxfmt=dp/playlist.m3u8?device_profile=STB_HLS_VCAS_LIVE_HD" },
+            { name: "TENIS CHANNEL", url: "https://tennischannel-int-samsunguk.amagi.tv/playlist720_p.m3u8" },
+            { name: "HISPANO TV", url: "https://live.presstv.ir/hls/hispantv.m3u8" },
+            { name: "CANAL TURBO FIESTA", url: "https://7.innovatestream.pe:19360/turbomixoficial/turbomixoficial.m3u8" },
+            { name: "ECDF SPORT", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/279320.m3u8" },
+            { name: "ESPN MEX", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/278578.m3u8" },
+            { name: "DALE PLAY CHILE", url: "http://ats-edge-inde-8.live.clarovtrcdn.vtrplay.com/megahdchi/vxfmt=dp/playlist.m3u8?device_profile=STB_HLS_VCAS_LIVE_HD" },
+            { name: "CANAL 2", url: "https://edge.teveo.net/live/AeAAAgBJAA5AA1IAyADIUDAAAAGAAAAAAmiWKdeKecuSAAAA/playlist.m3u8" },
+            { name: "RTV ESPAÑA", url: "https://ztnr.rtve.es/ztnr/1694255.m3u8" },
+            { name: "CTN CRISTIANO", url: "https://video1.getstreamhosting.com:1936/8226/8226/playlist.m3u8" },
+            { name: "NOVA", url: "http://xcm.budtv-ultra.com:9000/budtv/budtvline/8Y3ymUpJESps/278865.m3u8" }
+        ];
+
+        async function fetchM3U() {
+            try {
+                const response = await fetch('https://magma.alwaysdata.net/budtv/tvmagmanew/api.php');
+                const data = await response.text();
+                const lines = data.split('\n');
+                
+                let magmaChannels = [];
+                for (let i = 0; i < lines.length; i++) {
+                    if (lines[i].includes('#EXTINF:')) {
+                        const name = lines[i].split(',')[1]?.trim() || "Canal";
+                        const url = lines[i+1]?.trim();
+                        if (url && url.startsWith('http')) {
+                            magmaChannels.push({ name, url });
+                        }
+                    }
+                }
+
+                allChannels = [...misCanalesManuales, ...magmaChannels];
+                allChannels.sort((a, b) => a.name.localeCompare(b.name));
+                renderList(allChannels);
+            } catch (e) { 
+                renderList(misCanalesManuales.sort((a, b) => a.name.localeCompare(b.name)));
+            }
+        }
+
+        function renderList(channels) {
+            channelListEl.innerHTML = '';
+            channels.forEach(ch => {
+                const div = document.createElement('div');
+                div.className = 'channel-item';
+                div.tabIndex = 0;
+                div.innerHTML = `<i class="bi bi-play-circle me-2"></i>${ch.name}`;
+                div.onclick = () => openPage(ch.url);
+                channelListEl.appendChild(div);
+            });
+        }
+
+        function openPage(url) {
+            if (url.includes('.mpd')) playDash(url);
+            else window.open(url, '_blank');
+        }
+
+        function playDash(url) {
+            document.getElementById('player-container').style.display = 'block';
+            let dashPlayer = dashjs.MediaPlayer().create();
+            dashPlayer.initialize(document.getElementById('videoPlayer'), url, true);
+        }
+
+        function closePlayer() {
+            document.getElementById('player-container').style.display = 'none';
+            document.querySelector('.card-tv').focus();
+        }
+
+        // Navegación Control Remoto Smart TV
+        document.addEventListener('keydown', (e) => {
+            const active = document.activeElement;
+            if (active === searchInput) {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const first = Array.from(document.querySelectorAll('.channel-item')).find(el => el.style.display !== 'none');
+                    if (first) first.focus();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    document.querySelector('.card-tv').focus();
+                }
+            } else if (active.classList.contains('channel-item')) {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    document.querySelector('.card-tv').focus();
+                } else if (e.key === 'ArrowUp') {
+                    const visible = Array.from(document.querySelectorAll('.channel-item')).filter(el => el.style.display !== 'none');
+                    if (active === visible[0]) {
+                        e.preventDefault();
+                        searchInput.focus();
+                    }
+                }
+            } else if (active.classList.contains('card-tv')) {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const first = Array.from(document.querySelectorAll('.channel-item')).find(el => el.style.display !== 'none');
+                    if (first) first.focus(); else searchInput.focus();
+                }
+            }
+            if (e.key === 'Enter' && active !== searchInput) active.click();
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            document.querySelectorAll('.channel-item').forEach(item => {
+                item.style.display = item.innerText.toLowerCase().includes(term) ? 'block' : 'none';
+            });
+        });
+
+        fetchM3U();
+        window.onload = () => setTimeout(() => document.querySelector('.card-tv').focus(), 500);
+    </script>
+</body>
+</html>
